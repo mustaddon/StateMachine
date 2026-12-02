@@ -1,4 +1,8 @@
-# FluentStateMachine.MediatR [![NuGet version](https://badge.fury.io/nu/FluentStateMachine.MediatR.svg)](http://badge.fury.io/nu/FluentStateMachine.MediatR)
+# FluentStateMachine.MediatR
+
+[![NuGet](https://img.shields.io/nuget/v/FluentStateMachine.MediatR.svg)](https://www.nuget.org/packages/FluentStateMachine.MediatR)
+[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://github.com/mustaddon/StateMachine/blob/master/LICENSE)
+
 Finite-state machine (FSM) with a fluent interface and MediatR compatibility.
 
 

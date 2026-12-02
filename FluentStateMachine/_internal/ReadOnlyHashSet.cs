@@ -24,12 +24,12 @@ internal class ReadOnlyHashSet<T>(IEnumerable<T> collection) : ISet<T>, ICollect
     public bool SetEquals(IEnumerable<T> other) => _set.SetEquals(other);
     public void CopyTo(T[] array, int arrayIndex) => _set.CopyTo(array, arrayIndex);
 
-    public bool Add(T item) => throw new NotImplementedException();
-    void ICollection<T>.Add(T item) => throw new NotImplementedException();
-    public bool Remove(T item) => throw new NotImplementedException();
-    public void Clear() => throw new NotImplementedException();
-    public void ExceptWith(IEnumerable<T> other) => throw new NotImplementedException();
-    public void IntersectWith(IEnumerable<T> other) => throw new NotImplementedException();
-    public void SymmetricExceptWith(IEnumerable<T> other) => throw new NotImplementedException();
-    public void UnionWith(IEnumerable<T> other) => throw new NotImplementedException();
+    public bool Add(T item) => throw new NotSupportedException();
+    void ICollection<T>.Add(T item) => throw new NotSupportedException();
+    public bool Remove(T item) => throw new NotSupportedException();
+    public void Clear() => throw new NotSupportedException();
+    public void ExceptWith(IEnumerable<T> other) => throw new NotSupportedException();
+    public void IntersectWith(IEnumerable<T> other) => throw new NotSupportedException();
+    public void SymmetricExceptWith(IEnumerable<T> other) => throw new NotSupportedException();
+    public void UnionWith(IEnumerable<T> other) => throw new NotSupportedException();
 }

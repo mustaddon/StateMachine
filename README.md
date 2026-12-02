@@ -1,4 +1,8 @@
-# FluentStateMachine [![NuGet version](https://badge.fury.io/nu/FluentStateMachine.svg?194)](http://badge.fury.io/nu/FluentStateMachine)
+# FluentStateMachine 
+
+[![NuGet](https://img.shields.io/nuget/v/FluentStateMachine.svg)](https://www.nuget.org/packages/FluentStateMachine)
+[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://github.com/mustaddon/StateMachine/blob/master/LICENSE)
+
 Finite-state machine (FSM) with a fluent interface and mediators compatibility.
 
 ## Example

@@ -110,7 +110,7 @@ internal sealed class StateMachine<TState, TEvent> : IStateMachine<TState, TEven
         if (eventModel.JumpTo != null)
         {
             var next = await eventModel.JumpTo(args).ConfigureAwait(false);
-            await JumpToAsync(next, data, default).ConfigureAwait(false);
+            await JumpToAsync(next, data, cancellationToken).ConfigureAwait(false);
         }
 
         if (_model.OnComplete != null)
@@ -187,6 +187,18 @@ internal sealed class StateMachine<TState, TEvent> : IStateMachine<TState, TEven
     public async Task ResetToAsync(TState state, CancellationToken cancellationToken = default)
     {
         var prevState = Current;
+        if (!_model.States.TryGetValue(state, out _))
+        {
+            await OnError(new FsmEnterArgs<TState, TEvent>(this)
+            {
+                PrevState = prevState,
+                CancellationToken = cancellationToken,
+            }, "Reset state '{0}' not found", state).ConfigureAwait(false);
+            return;
+        }
+
+        cancellationToken.ThrowIfCancellationRequested();
+
         Current = state;
         _jump = false;
 
